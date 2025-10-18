@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --white: #fafafb;
+    --purple: #9a67ea;
+    --blue-light: #04d4c3;
+    --blue-dark: #2a73c2;
+    --green: #2c7b90;
+}
+
+body {
+    background: linear-gradient(to bottom, var(--purple), var(--blue-light));
+    min-height: 100vh;
+    overflow-y: auto;
+    font-family: 'Prompt', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    height: auto;
+}
+
+/* PERFIL */
+
+.perfil h1,
+.perfil span,
+#fecha {
+    color: var(--white);
+}
+
+.perfil span {
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+#fecha {
+    padding: 50px 0 5px 0;
+    font-size: 1.2rem;
+}
+
+/* AGREGAR TAREA */
+
+.agregar-tarea {
+    background-color: var(--white);
+    border-radius: 15px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+    margin: 40px 0;
+}
+
+.agregar-tarea input {
+    flex-grow: 1;
+    height: 100%;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--white);
+    padding-left: 10px;
+    font-size: 1.1rem;
+}
+
+.agregar-tarea input::placeholder {
+    color: var(--purple);
+}
+
+.agregar-tarea i {
+    font-size: 40px;
+    color: var(--purple);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.agregar-tarea i:hover {
+    transform: scale(1.1);
+}
+
+/* SECCIÓN DE TAREAS */
+
+.seccion-tarea h3 {
+    color: var(--white);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.seccion-tarea li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, var(--blue-dark), var(--green));
+    border-radius: 15px;
+    padding: 10px;
+    color: var(--white);
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.seccion-tarea > ul p {
+    flex-grow: 1;
+    margin: 0 10px;
+    word-break: break-word;
+}
+
+.seccion-tarea i {
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.seccion-tarea i:hover {
+    color: var(--blue-light);
+}
+
+.line-through {
+    text-decoration: line-through;
+    color: var(--blue-light);
+}
+
+/* 📱 MOBILE: hasta 480px */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .perfil h1 {
+        font-size: 1.5rem;
+    }
+
+    .perfil span {
+        font-size: 1rem;
+    }
+
+    #fecha {
+        font-size: 1rem;
+        padding: 30px 0 5px 0;
+    }
+
+    .agregar-tarea {
+        height: 60px;
+        gap: 10px;
+    }
+
+    .agregar-tarea input {
+        font-size: 1rem;
+    }
+
+    .agregar-tarea i {
+        font-size: 35px;
+    }
+
+    .seccion-tarea h3 {
+        font-size: 1.3rem;
+    }
+
+    .seccion-tarea li {
+        font-size: 1rem;
+        padding: 8px;
+    }
+
+    .seccion-tarea i {
+        font-size: 20px;
+    }
+}
+
+/* 📱 TABLET: 481px a 768px */
+@media (min-width: 481px) and (max-width: 768px) {
+    .container {
+        max-width: 90%;
+    }
+
+    .perfil h1 {
+        font-size: 2.2rem;
+    }
+
+    .perfil span {
+        font-size: 1.2rem;
+    }
+
+    #fecha {
+        font-size: 1.4rem;
+        padding: 40px 0 10px 0;
+    }
+
+    .agregar-tarea {
+        height: 80px;
+        gap: 30px;
+        padding: 10px 15px;
+    }
+
+    .agregar-tarea input {
+        font-size: 1.3rem;
+    }
+
+    .agregar-tarea i {
+        font-size: 45px;
+    }
+
+    .seccion-tarea h3 {
+        font-size: 1.6rem;
+    }
+
+    .seccion-tarea li {
+        font-size: 1.2rem;
+        padding: 12px;
+    }
+
+    .seccion-tarea i {
+        font-size: 28px;
+    }
+}
+
+/* 🖥️ NEST HUB: pantallas anchas y bajas */
+@media screen and (min-width: 900px) and (max-height: 700px) {
+    .container {
+        max-width: 90%;
+    }
+
+    .perfil h1,
+    .seccion-tarea h3 {
+        font-size: 1.8rem;
+    }
+
+    .agregar-tarea {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .agregar-tarea input {
+        font-size: 1.2rem;
+    }
+
+    .agregar-tarea i {
+        font-size: 40px;
+    }
+
+    .seccion-tarea li {
+        font-size: 1.1rem;
+    }
+}
